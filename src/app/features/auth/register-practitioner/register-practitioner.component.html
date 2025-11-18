@@ -1,0 +1,144 @@
+<div class="register-container">
+  <mat-card class="register-card">
+    <mat-card-header>
+      <mat-card-title>Inscription Praticien</mat-card-title>
+      <mat-card-subtitle>Créez votre compte professionnel sur DocLib</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+        <!-- Informations personnelles -->
+        <div class="form-section">
+          <h3>Informations personnelles</h3>
+
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Prénom</mat-label>
+              <input matInput formControlName="firstName" placeholder="Votre prénom">
+              <mat-icon matPrefix>person</mat-icon>
+              <mat-error>{{ getErrorMessage('firstName') }}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="half-width">
+              <mat-label>Nom</mat-label>
+              <input matInput formControlName="lastName" placeholder="Votre nom">
+              <mat-icon matPrefix>person</mat-icon>
+              <mat-error>{{ getErrorMessage('lastName') }}</mat-error>
+            </mat-form-field>
+          </div>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email</mat-label>
+            <input matInput type="email" formControlName="email" placeholder="votre.email&#64;exemple.com">
+            <mat-icon matPrefix>email</mat-icon>
+            <mat-error>{{ getErrorMessage('email') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Téléphone</mat-label>
+            <input matInput type="tel" formControlName="phone" placeholder="+212612345678">
+            <mat-icon matPrefix>phone</mat-icon>
+            <mat-error>{{ getErrorMessage('phone') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Informations professionnelles -->
+        <div class="form-section">
+          <h3>Informations professionnelles</h3>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Spécialité</mat-label>
+            <mat-select formControlName="specialtyId">
+              <mat-option *ngFor="let specialty of specialties" [value]="specialty.id">
+                {{ specialty.name }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matPrefix>local_hospital</mat-icon>
+            <mat-error>{{ getErrorMessage('specialtyId') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Numéro d'ordre / Licence</mat-label>
+            <input matInput formControlName="licenseNumber" placeholder="Ex: 12345">
+            <mat-icon matPrefix>badge</mat-icon>
+            <mat-error>{{ getErrorMessage('licenseNumber') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Nom du cabinet</mat-label>
+            <input matInput formControlName="practiceName" placeholder="Cabinet médical...">
+            <mat-icon matPrefix>business</mat-icon>
+            <mat-error>{{ getErrorMessage('practiceName') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Adresse du cabinet</mat-label>
+            <input matInput formControlName="practiceAddress" placeholder="Adresse complète">
+            <mat-icon matPrefix>location_on</mat-icon>
+            <mat-error>{{ getErrorMessage('practiceAddress') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Ville</mat-label>
+            <input matInput formControlName="city" [matAutocomplete]="auto" placeholder="Choisir une ville">
+            <mat-icon matPrefix>location_city</mat-icon>
+            <mat-autocomplete #auto="matAutocomplete">
+              <mat-option *ngFor="let city of cities" [value]="city">
+                {{ city }}
+              </mat-option>
+            </mat-autocomplete>
+            <mat-error>{{ getErrorMessage('city') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Présentation (optionnel)</mat-label>
+            <textarea matInput formControlName="bio" rows="4"
+                      placeholder="Présentez votre expérience, vos domaines d'expertise..."></textarea>
+            <mat-icon matPrefix>description</mat-icon>
+            <mat-hint align="end">{{ registerForm.get('bio')?.value?.length || 0 }} / 500</mat-hint>
+            <mat-error>{{ getErrorMessage('bio') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Mot de passe -->
+        <div class="form-section">
+          <h3>Sécurité</h3>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Mot de passe</mat-label>
+            <input matInput [type]="hidePassword ? 'password' : 'text'"
+                   formControlName="password" placeholder="Minimum 6 caractères">
+            <mat-icon matPrefix>lock</mat-icon>
+            <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+              <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+            </button>
+            <mat-error>{{ getErrorMessage('password') }}</mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Confirmer le mot de passe</mat-label>
+            <input matInput [type]="hidePassword ? 'password' : 'text'"
+                   formControlName="confirmPassword" placeholder="Retapez votre mot de passe">
+            <mat-icon matPrefix>lock</mat-icon>
+            <mat-error>{{ getErrorMessage('confirmPassword') }}</mat-error>
+          </mat-form-field>
+        </div>
+
+        <!-- Boutons d'action -->
+        <div class="form-actions">
+          <button mat-raised-button color="primary" type="submit"
+                  [disabled]="isLoading" class="submit-button">
+            <mat-icon *ngIf="!isLoading">check_circle</mat-icon>
+            <mat-icon *ngIf="isLoading" class="spinner">hourglass_empty</mat-icon>
+            {{ isLoading ? 'Inscription en cours...' : 'S\'inscrire' }}
+          </button>
+
+          <p class="login-link">
+            Vous avez déjà un compte ?
+            <a routerLink="/auth/login">Se connecter</a>
+          </p>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

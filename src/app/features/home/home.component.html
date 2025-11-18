@@ -1,0 +1,143 @@
+<!-- Section Hero -->
+<section class="hero-section">
+  <div class="container">
+    <div class="hero-content">
+      <div class="floating-icons">
+        <mat-icon class="floating-icon icon-1">favorite</mat-icon>
+        <mat-icon class="floating-icon icon-2">medical_services</mat-icon>
+        <mat-icon class="floating-icon icon-3">local_hospital</mat-icon>
+        <mat-icon class="floating-icon icon-4">health_and_safety</mat-icon>
+        <mat-icon class="floating-icon icon-5">psychology</mat-icon>
+        <mat-icon class="floating-icon icon-6">fitness_center</mat-icon>
+      </div>
+      <div class="exercise-people">
+        <div class="exercise-person person-running">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Tête -->
+            <circle cx="50" cy="20" r="8" fill="#FFA07A"/>
+            <!-- Corps -->
+            <line x1="50" y1="28" x2="50" y2="50" stroke="#fff" stroke-width="3"/>
+            <!-- Bras gauche -->
+            <line x1="50" y1="35" x2="35" y2="45" stroke="#fff" stroke-width="3"/>
+            <!-- Bras droit -->
+            <line x1="50" y1="35" x2="65" y2="30" stroke="#fff" stroke-width="3"/>
+            <!-- Jambe gauche -->
+            <line x1="50" y1="50" x2="40" y2="70" stroke="#fff" stroke-width="3"/>
+            <!-- Jambe droite -->
+            <line x1="50" y1="50" x2="60" y2="65" stroke="#fff" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="exercise-person person-yoga">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- Tête -->
+            <circle cx="50" cy="20" r="8" fill="#FFB6C1"/>
+            <!-- Corps -->
+            <line x1="50" y1="28" x2="50" y2="50" stroke="#fff" stroke-width="3"/>
+            <!-- Bras gauche -->
+            <line x1="50" y1="35" x2="30" y2="35" stroke="#fff" stroke-width="3"/>
+            <!-- Bras droit -->
+            <line x1="50" y1="35" x2="70" y2="35" stroke="#fff" stroke-width="3"/>
+            <!-- Jambe gauche -->
+            <line x1="50" y1="50" x2="35" y2="70" stroke="#fff" stroke-width="3"/>
+            <!-- Jambe droite -->
+            <line x1="50" y1="50" x2="65" y2="70" stroke="#fff" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+      <h1 class="hero-title">
+        Prenez rendez-vous avec votre médecin en ligne
+      </h1>
+      <p class="hero-subtitle">
+        Trouvez rapidement un professionnel de santé et réservez votre consultation en quelques clics
+      </p>
+      <div class="hero-actions">
+        <button mat-raised-button color="primary" [routerLink]="['/search']" class="hero-btn">
+          <mat-icon>search</mat-icon>
+          Trouver un praticien
+        </button>
+        @if (!(authService.currentUser$ | async)) {
+          <button mat-raised-button color="accent" [routerLink]="['/auth/register']" class="hero-btn">
+            Créer un compte
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section Spécialités -->
+<section class="specialties-section">
+  <div class="container">
+    <h2 class="section-title">Trouvez un praticien par spécialité</h2>
+    <div class="specialties-grid">
+      @for (specialty of specialties; track specialty.name) {
+        <mat-card class="specialty-card" [routerLink]="['/search']">
+          <mat-card-content>
+            <mat-icon class="specialty-icon">{{ specialty.icon }}</mat-icon>
+            <h3>{{ specialty.name }}</h3>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Section Comment ça marche -->
+<section class="how-it-works-section">
+  <div class="container">
+    <h2 class="section-title">Comment ça marche ?</h2>
+    <div class="steps-grid">
+      @for (step of steps; track step.number) {
+        <div class="step-card">
+          <div class="step-number">{{ step.number }}</div>
+          <mat-icon class="step-icon">{{ step.icon }}</mat-icon>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Section Témoignages -->
+<section class="testimonials-section">
+  <div class="container">
+    <h2 class="section-title">Ce que disent nos utilisateurs</h2>
+    <div class="testimonials-grid">
+      @for (testimonial of testimonials; track testimonial.name) {
+        <mat-card class="testimonial-card">
+          <mat-card-content>
+            <div class="rating">
+              @for (star of [1,2,3,4,5]; track star) {
+                <mat-icon class="star-icon">
+                  {{ star <= testimonial.rating ? 'star' : 'star_border' }}
+                </mat-icon>
+              }
+            </div>
+            <p class="testimonial-text">"{{ testimonial.text }}"</p>
+            <div class="testimonial-author">
+              <strong>{{ testimonial.name }}</strong>
+              <span>{{ testimonial.city }}</span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Section CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content">
+      <h2>Vous êtes un professionnel de santé ?</h2>
+      <p>Rejoignez DocLib et gérez vos rendez-vous en ligne</p>
+      @if (!(authService.currentUser$ | async)) {
+        <button mat-raised-button color="accent" [routerLink]="['/auth/register']" class="cta-btn">
+          <mat-icon>person_add</mat-icon>
+          Inscription praticien
+        </button>
+      }
+    </div>
+  </div>
+</section>

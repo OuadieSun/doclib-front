@@ -1,0 +1,32 @@
+<footer class="footer">
+  <div class="footer-container">
+    <!-- Section À propos -->
+    <div class="footer-section">
+      <h3>DocLib</h3>
+      <p>Votre plateforme de prise de rendez-vous médical au Maroc</p>
+    </div>
+
+    <!-- Section Liens rapides -->
+    <div class="footer-section">
+      <h4>Liens rapides</h4>
+      <ul>
+        <li><a [routerLink]="['/']">Accueil</a></li>
+        <li><a [routerLink]="['/search']">Trouver un praticien</a></li>
+        <li><a [routerLink]="['/auth/register']">S'inscrire</a></li>
+      </ul>
+    </div>
+
+    <!-- Section Contact -->
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <ul>
+        <li><mat-icon>email</mat-icon> contact&#64;doclib.ma</li>
+        <li><mat-icon>phone</mat-icon> +212 5XX-XXXXXX</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; {{ currentYear }} DocLib. Tous droits réservés.</p>
+  </div>
+</footer>

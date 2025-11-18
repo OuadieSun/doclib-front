@@ -1,0 +1,56 @@
+<div class="register-container">
+  <div class="register-content">
+    <h1 class="page-title">Créer un compte</h1>
+    <p class="page-subtitle">Choisissez le type de compte que vous souhaitez créer</p>
+
+    <div class="role-cards">
+      <!-- Carte Patient -->
+      <mat-card class="role-card" (click)="selectRole('patient')">
+        <mat-card-content>
+          <div class="role-icon">
+            <mat-icon>person</mat-icon>
+          </div>
+          <h2>Je suis un patient</h2>
+          <p>Créez un compte pour prendre rendez-vous avec des professionnels de santé</p>
+          <ul class="features-list">
+            <li><mat-icon>check_circle</mat-icon> Rechercher des praticiens</li>
+            <li><mat-icon>check_circle</mat-icon> Prendre des rendez-vous en ligne</li>
+            <li><mat-icon>check_circle</mat-icon> Gérer votre historique médical</li>
+            <li><mat-icon>check_circle</mat-icon> Recevoir des rappels</li>
+          </ul>
+          <button mat-raised-button color="primary" class="full-width">
+            S'inscrire comme patient
+          </button>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Carte Praticien -->
+      <mat-card class="role-card" (click)="selectRole('practitioner')">
+        <mat-card-content>
+          <div class="role-icon practitioner">
+            <mat-icon>medical_services</mat-icon>
+          </div>
+          <h2>Je suis un praticien</h2>
+          <p>Créez un compte professionnel pour gérer vos consultations</p>
+          <ul class="features-list">
+            <li><mat-icon>check_circle</mat-icon> Gérer votre agenda en ligne</li>
+            <li><mat-icon>check_circle</mat-icon> Accepter des rendez-vous</li>
+            <li><mat-icon>check_circle</mat-icon> Accéder au dossier patient</li>
+            <li><mat-icon>check_circle</mat-icon> Statistiques et rapports</li>
+          </ul>
+          <button mat-raised-button color="accent" class="full-width">
+            S'inscrire comme praticien
+          </button>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Lien de connexion -->
+    <div class="login-link">
+      <p>
+        Vous avez déjà un compte ?
+        <a [routerLink]="['/auth/login']">Se connecter</a>
+      </p>
+    </div>
+  </div>
+</div>
